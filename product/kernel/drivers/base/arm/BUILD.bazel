@@ -43,32 +43,16 @@ ddk_headers(
     kconfigs = [":base_kconfig"],
 )
 
-filegroup(
-    name = "base_kconfig",
-    srcs = ["Kconfig"],
-)
-
 kernel_module_group(
     name = "base",
     srcs = [
-               ":memory_group_manager",
-               ":protected_memory_allocator",
-           ] +
-           select({
-               "//config:dma_shared_buffer": [
-                   ":dma-buf-test-exporter",
-               ],
-               "//conditions:default": [],
-           }),
+        ":memory_group_manager",
+    ]
 )
 
-ddk_module(
-    name = "dma-buf-test-exporter",
-    srcs = glob(["dma_buf_test_exporter/*.c"]),
-    out = "dma-buf-test-exporter.ko",
-    hdrs = [":mali_kernel_headers"],
-    copts = CFLAGS_MODULE,
-    kernel_build = "@kleaf//common:kernel",
+filegroup(
+    name = "base_kconfig",
+    srcs = ["Kconfig"],
 )
 
 ddk_module(
