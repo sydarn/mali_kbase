@@ -440,7 +440,7 @@ static struct kbase_device *to_kbase_device(struct device *dev)
 static int get_irqs(struct kbase_device *kbdev, struct platform_device *pdev)
 {
 	int i;
-	static const char *const irq_names_caps[] = { "JOB", "MMU", "GPU" };
+	static const char *const irq_names_caps[] = { "job", "mmu", "gpu" };
 
 	for (i = 0; i < ARRAY_SIZE(irq_names_caps); i++) {
 		struct irq_data *irqdata;
@@ -6217,6 +6217,7 @@ static const struct of_device_id kbase_dt_ids[] = { { .compatible = "arm,malit6x
 						    { .compatible = "arm,mali-midgard" },
 						    { .compatible = "arm,mali-bifrost" },
 						    { .compatible = "arm,mali-valhall" },
+						    { .compatible = "arm,mali-valhall-csf" },
 						    { /* sentinel */ } };
 MODULE_DEVICE_TABLE(of, kbase_dt_ids);
 #endif
